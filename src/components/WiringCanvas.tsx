@@ -14,6 +14,7 @@ interface WiringCanvasProps {
   snapshot: SimulationSnapshot
   activeSubsystem: SubsystemId
   hoveredWireId: string | null
+  isExporting?: boolean
   onHoverWire: (wireId: string | null) => void
   onTriggerButton: () => void
 }
@@ -26,6 +27,7 @@ export const WiringCanvas: React.FC<WiringCanvasProps> = ({
   snapshot,
   activeSubsystem,
   hoveredWireId,
+  isExporting = false,
   onHoverWire,
   onTriggerButton,
 }) => {
@@ -354,7 +356,15 @@ export const WiringCanvas: React.FC<WiringCanvasProps> = ({
 
             <BreadboardLedsSvg
               dimmed={isModuleDimmed('breadboard')}
-              leds={snapshot.leds}
+              leds={
+                isExporting
+                  ? {
+                      green: snapshot.state === 0,
+                      yellow: snapshot.state === 1,
+                      red: snapshot.state === 2 || snapshot.state === 3,
+                    }
+                  : snapshot.leds
+              }
             />
 
             <Lcd1602Svg

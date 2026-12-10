@@ -78,35 +78,40 @@ export const BuzzerAndButtonSvg: React.FC<BuzzerAndButtonSvgProps> = ({
           D8
         </text>
 
-        {/* Animated Sound Wave Rings when ringing */}
+        {/* Animated Sound Wave Rings when ringing (staggered base radii so static 2x PNG export also displays crisp concentric waves) */}
         {isRinging && (
           <g>
             <circle
               cx="477"
               cy="126"
-              r="34"
+              r="39"
               fill="none"
               stroke={waveColor}
               strokeWidth="2.4"
+              strokeOpacity="0.85"
               className="buzzer-wave-1"
             />
             <circle
               cx="477"
               cy="126"
-              r="34"
+              r="46"
               fill="none"
               stroke={waveColor}
               strokeWidth="2"
+              strokeOpacity="0.58"
+              strokeDasharray="6 4"
               className="buzzer-wave-2"
             />
             {buzzerMode === 'continuous' && (
               <circle
                 cx="477"
                 cy="126"
-                r="34"
+                r="53"
                 fill="none"
                 stroke={waveColor}
                 strokeWidth="1.6"
+                strokeOpacity="0.36"
+                strokeDasharray="4 4"
                 className="buzzer-wave-3"
               />
             )}

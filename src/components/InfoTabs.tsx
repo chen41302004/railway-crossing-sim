@@ -87,18 +87,19 @@ export const InfoTabs: React.FC<InfoTabsProps> = ({
               <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5">
                 <div className="font-bold text-[#1E3A8A] mb-1 flex items-center gap-1">
                   <Zap className="h-3.5 w-3.5 text-amber-600" />
-                  <span>為何堅持 millis() 非阻塞？</span>
+                  <span>有界逾時與 Timer0/1/2 零衝突</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  避免 <code className="font-mono text-[#DC2626] font-semibold">delay()</code>{' '}
-                  凍結 CPU：讓紅黃燈閃爍、蜂鳴器鳴響、柵欄旋轉與超音波測距能真正「並行」即時響應。
+                  採 60 ms 節流＋6 ms（<code className="font-mono font-semibold">6000 μs</code>）有界逾時；
+                  <code className="font-mono font-semibold">Timer0→millis</code>、
+                  <code className="font-mono font-semibold">Timer1→Servo</code>、
+                  <code className="font-mono font-semibold">Timer2→tone</code>（D3 僅用 digitalWrite），且 49.7 天溢位安全。
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2.5">
-                <div className="font-bold text-[#1E3A8A] mb-1">I2C 與 INPUT_PULLUP 巧思</div>
+                <div className="font-bold text-[#1E3A8A] mb-1">Fail-Safe 與無源蜂鳴器設計</div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  LCD 採用 I2C 僅佔用 <code className="font-mono font-bold">A4/A5</code>；按鈕使用{' '}
-                  <code className="font-mono font-bold text-purple-700">INPUT_PULLUP</code>（未按 HIGH、按下 LOW），省去外接上拉電阻。
+                  復歸中偵測 <code className="font-mono font-bold text-[#DC2626]">dist ≤ 50 cm</code> 立即強制封閉，實車 <code className="font-mono font-bold">≤ 25 cm</code> 優先覆寫手動測試；採用 5V <strong>無源</strong>蜂鳴器搭配 <code className="font-mono font-semibold">enterState()</code> 單次觸發。
                 </p>
               </div>
             </div>
@@ -106,9 +107,8 @@ export const InfoTabs: React.FC<InfoTabsProps> = ({
             <div className="rounded-xl border border-dashed border-amber-500/60 bg-amber-50/80 p-2.5 flex items-start gap-2">
               <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
               <div className="text-[11px] text-amber-900 leading-relaxed">
-                <strong className="font-bold">硬體供電與限流提醒：</strong>
-                三顆 LED 皆須串聯 <strong>220Ω 限流電阻</strong>（約 13.6 mA）；SG90 伺服馬達與 I2C
-                LCD 若同時滿載，強烈建議<strong>外接 5V 電源並與 Uno 共地</strong>，防止電壓驟降重啟。
+                <strong className="font-bold">定量功耗與獨立 5V 共地：</strong>
+                全系統峰值約 <strong>749 mA</strong>（&gt; USB 500 mA）；分離供電後 Uno USB 邏輯端僅承擔 <strong>149 mA</strong>，外部 <strong>5V/1A</strong> 專責 SG90 <strong>600 mA</strong> 峰值（保留 40% 裕度）並共地。
               </div>
             </div>
           </div>
@@ -245,14 +245,27 @@ export const InfoTabs: React.FC<InfoTabsProps> = ({
 
               {/* 2 -> 3 */}
               <path
-                d="M 274 166 L 178 166"
+                d="M 274 156 L 178 156"
                 fill="none"
                 stroke={snapshot.state === 2 ? '#1E3A8A' : '#94A3B8'}
                 strokeWidth="2"
                 markerEnd={snapshot.state === 2 ? 'url(#fsmArrowActive)' : 'url(#fsmArrow)'}
               />
-              <text x="224" y="182" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#475569" fontFamily="JetBrains Mono, monospace">
+              <text x="224" y="149" textAnchor="middle" fontSize="8" fontWeight="700" fill="#475569" fontFamily="JetBrains Mono, monospace">
                 dist &gt; 55cm
+              </text>
+
+              {/* Fail-Safe 3 -> 2 return arrow */}
+              <path
+                d="M 178 178 L 270 178"
+                fill="none"
+                stroke="#DC2626"
+                strokeWidth="1.8"
+                strokeDasharray="4 2.5"
+                markerEnd="url(#fsmArrowActive)"
+              />
+              <text x="224" y="191" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#DC2626" fontFamily="JetBrains Mono, monospace">
+                Fail-Safe ≤50cm
               </text>
 
               {/* 3 -> 0 */}

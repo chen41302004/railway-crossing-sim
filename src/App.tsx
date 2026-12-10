@@ -29,6 +29,10 @@ export default function App() {
     setIsExporting(true)
     setExportSuccessText(null)
     try {
+      // Wait 2 animation frames so peak-lit LED state commits to the SVG DOM before cloning
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      )
       await exportBlueprintPng({
         svgElement: svgRef.current,
         activeSubsystem,
@@ -66,6 +70,7 @@ export default function App() {
           snapshot={snapshot}
           activeSubsystem={activeSubsystem}
           hoveredWireId={hoveredWireId}
+          isExporting={isExporting}
           onHoverWire={setHoveredWireId}
           onTriggerButton={triggerManualButton}
         />
