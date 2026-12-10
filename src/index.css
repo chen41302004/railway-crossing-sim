@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --blueprint-bg: #F9F7F2;
+    --blueprint-minor: #EAE4D7;
+    --blueprint-major: #DDD4C3;
+    --brand-blue: #1E3A8A;
+    --alert-red: #DC2626;
+    --safe-green: #16A34A;
+    --warn-amber: #D97706;
+  }
+
+  body {
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--blueprint-bg);
+    color: #1E293B;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+  }
+}
+
+/* Warm Cream Engineering Blueprint Grid Background */
+.blueprint-grid {
+  background-color: #F9F7F2;
+  background-image:
+    linear-gradient(to right, rgba(30, 58, 138, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 138, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(30, 58, 138, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 58, 138, 0.11) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+}
+
+/* Dashed Callout Card Styling */
+.callout-dashed {
+  border: 1.5px dashed rgba(30, 58, 138, 0.35);
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 6px 20px -6px rgba(30, 58, 138, 0.12);
+}
+
+/* Animated signal dash on hovered Dupont wires */
+@keyframes wireFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.wire-flow-anim {
+  stroke-dasharray: 8 10;
+  animation: wireFlow 0.85s linear infinite;
+}
+
+/* Acoustic buzzer wave pulse */
+@keyframes buzzerRipple {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+.buzzer-wave-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: buzzerRipple 0.9s ease-out infinite;
+}
+
+.buzzer-wave-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: buzzerRipple 0.9s ease-out 0.3s infinite;
+}
+
+.buzzer-wave-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: buzzerRipple 0.9s ease-out 0.6s infinite;
+}
+
+/* Ultrasonic ping arc animation */
+@keyframes ultrasonicPulse {
+  0% {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0.9;
+    stroke-dashoffset: -14;
+  }
+}
+
+.ultrasonic-arc {
+  animation: ultrasonicPulse 1.1s ease-in-out infinite;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F3EFE6;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C9BFA9;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Custom Range Slider */
+input[type="range"].engineering-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].engineering-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1E3A8A;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(30, 58, 138, 0.35);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].engineering-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
